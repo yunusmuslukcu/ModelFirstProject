@@ -1,0 +1,214 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ModelFirst.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2012" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityContainer Name="ModelFirstStoreContainer">
+    <EntitySet Name="SubeSet" EntityType="ModelFirst.Store.SubeSet" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="ArabaSet" EntityType="ModelFirst.Store.ArabaSet" store:Type="Tables" Schema="dbo" />
+    <EntitySet Name="KullanıcıSet" EntityType="ModelFirst.Store.KullanıcıSet" store:Type="Tables" Schema="dbo" />
+    <AssociationSet Name="SubeAraba" Association="ModelFirst.Store.SubeAraba">
+      <End Role="Sube" EntitySet="SubeSet" />
+      <End Role="Araba" EntitySet="ArabaSet" />
+    </AssociationSet>
+    <AssociationSet Name="SubeKullanıcı" Association="ModelFirst.Store.SubeKullanıcı">
+      <End Role="Sube" EntitySet="SubeSet" />
+      <End Role="Kullanıcı" EntitySet="KullanıcıSet" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="SubeSet">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Ad" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Adres" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Telefon" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ArabaSet">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Marka" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Model" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Plaka" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Yil" Type="int" Nullable="false" />
+    <Property Name="SubeId" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="KullanıcıSet">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="AdSoyad" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Email" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Sifre" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Rol" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="SubeId" Type="int" Nullable="false" />
+  </EntityType>
+  <Association Name="SubeAraba">
+    <End Role="Sube" Type="ModelFirst.Store.SubeSet" Multiplicity="1" />
+    <End Role="Araba" Type="ModelFirst.Store.ArabaSet" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Sube">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Araba">
+        <PropertyRef Name="SubeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="SubeKullanıcı">
+    <End Role="Sube" Type="ModelFirst.Store.SubeSet" Multiplicity="1" />
+    <End Role="Kullanıcı" Type="ModelFirst.Store.KullanıcıSet" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Sube">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Kullanıcı">
+        <PropertyRef Name="SubeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema xmlns="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:cg="http://schemas.microsoft.com/ado/2006/04/codegeneration" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" Namespace="ModelFirst" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" annotation:UseStrongSpatialTypes="false">
+        <EntityContainer Name="ModelFirstContainer" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="SubeSet" EntityType="ModelFirst.Sube" />
+          <EntitySet Name="ArabaSet" EntityType="ModelFirst.Araba" />
+          <EntitySet Name="KullanıcıSet" EntityType="ModelFirst.Kullanıcı" />
+          <AssociationSet Name="SubeAraba" Association="ModelFirst.SubeAraba">
+            <End Role="Sube" EntitySet="SubeSet" />
+            <End Role="Araba" EntitySet="ArabaSet" />
+          </AssociationSet>
+          <AssociationSet Name="SubeKullanıcı" Association="ModelFirst.SubeKullanıcı">
+            <End Role="Sube" EntitySet="SubeSet" />
+            <End Role="Kullanıcı" EntitySet="KullanıcıSet" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Sube">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Ad" Type="String" Nullable="false" />
+          <Property Name="Adres" Type="String" Nullable="false" />
+          <Property Name="Telefon" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Araba" Relationship="ModelFirst.SubeAraba" FromRole="Sube" ToRole="Araba" />
+          <NavigationProperty Name="Kullanıcı" Relationship="ModelFirst.SubeKullanıcı" FromRole="Sube" ToRole="Kullanıcı" />
+        </EntityType>
+        <EntityType Name="Araba">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Marka" Type="String" Nullable="false" />
+          <Property Name="Model" Type="String" Nullable="false" />
+          <Property Name="Plaka" Type="String" Nullable="false" />
+          <Property Name="Yil" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Sube" Relationship="ModelFirst.SubeAraba" FromRole="Araba" ToRole="Sube" />
+          <Property Name="SubeId" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Kullanıcı">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AdSoyad" Type="String" Nullable="false" />
+          <Property Name="Email" Type="String" Nullable="false" />
+          <Property Name="Sifre" Type="String" Nullable="false" />
+          <Property Name="Rol" Type="String" Nullable="false" />
+          <NavigationProperty Name="Sube" Relationship="ModelFirst.SubeKullanıcı" FromRole="Kullanıcı" ToRole="Sube" />
+          <Property Name="SubeId" Type="Int32" Nullable="false" />
+        </EntityType>
+        <Association Name="SubeAraba">
+          <End Type="ModelFirst.Sube" Role="Sube" Multiplicity="1" />
+          <End Type="ModelFirst.Araba" Role="Araba" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sube">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Araba">
+              <PropertyRef Name="SubeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SubeKullanıcı">
+          <End Type="ModelFirst.Sube" Role="Sube" Multiplicity="1" />
+          <End Type="ModelFirst.Kullanıcı" Role="Kullanıcı" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sube">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Kullanıcı">
+              <PropertyRef Name="SubeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+    <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="ModelFirstStoreContainer" CdmEntityContainer="ModelFirstContainer">
+    <EntitySetMapping Name="SubeSet">
+      <EntityTypeMapping TypeName="IsTypeOf(ModelFirst.Sube)">
+        <MappingFragment StoreEntitySet="SubeSet">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Ad" ColumnName="Ad" />
+          <ScalarProperty Name="Adres" ColumnName="Adres" />
+          <ScalarProperty Name="Telefon" ColumnName="Telefon" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ArabaSet">
+      <EntityTypeMapping TypeName="IsTypeOf(ModelFirst.Araba)">
+        <MappingFragment StoreEntitySet="ArabaSet">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Marka" ColumnName="Marka" />
+          <ScalarProperty Name="Model" ColumnName="Model" />
+          <ScalarProperty Name="Plaka" ColumnName="Plaka" />
+          <ScalarProperty Name="Yil" ColumnName="Yil" />
+          <ScalarProperty Name="SubeId" ColumnName="SubeId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="KullanıcıSet">
+      <EntityTypeMapping TypeName="IsTypeOf(ModelFirst.Kullanıcı)">
+        <MappingFragment StoreEntitySet="KullanıcıSet">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="AdSoyad" ColumnName="AdSoyad" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Sifre" ColumnName="Sifre" />
+          <ScalarProperty Name="Rol" ColumnName="Rol" />
+          <ScalarProperty Name="SubeId" ColumnName="SubeId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping></edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <edmx:Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </edmx:Connection>
+    <edmx:Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+        <DesignerProperty Name="UseLegacyProvider" Value="False" />
+      </DesignerInfoPropertySet>
+    </edmx:Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
